@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" data-i18n="meta_desc"
+    content="Bobinoir automatique (Winding Machine) conçu et fabriqué par Expertronics. Châssis inox 12 têtes (2×6), écran tactile WECON, modes GEAR x12 / 2×6 / x6. Agadir, Maroc." />
+  <title data-i18n="page_title">Bobinoir - Winding Machine | Expertronics</title>
+  <link rel="canonical" href="https://expertronics.ma/Bobinoir.html" />
+  <link rel="icon" type="image/png" href="https://expertronics.ma/Favicon/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="https://expertronics.ma/Favicon/favicon.svg" />
+  <link rel="shortcut icon" href="https://expertronics.ma/Favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://expertronics.ma/Favicon/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-title" content="Expertronics" />
+  <link rel="manifest" href="https://expertronics.ma/Favicon/site.webmanifest" />
+  <meta name="keywords"
+    content="bobinoir, winding machine, bobineuse crochets, ficelle agricole, serre, Azura, Expertronics, WECON HMI, inox, Agadir Maroc" />
+  <meta property="og:title" content="Bobinoir - Winding Machine | Expertronics" />
+  <meta property="og:description"
+    content="Bobinoir automatique industriel conçu et fabriqué par Expertronics. 12 têtes en inox, interface tactile WECON et comptage automatique des longueurs." />
+  <meta property="og:image" content="https://expertronics.ma/assets/img/Azura/2.jpeg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#0a1d56', accent: '#00f5ff', steel: '#94a3b8', darkbg: '#0f172a', surface: '#1e293b',
+          },
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            arabic: ['Cairo', 'sans-serif']
+          },
+          animation: { 'float': 'float 6s ease-in-out infinite', 'glow': 'glow 2s ease-in-out infinite alternate' },
+          keyframes: {
+            float: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-20px)' } },
+            glow: { from: { boxShadow: '0 0 20px rgba(0,245,255,0.3)' }, to: { boxShadow: '0 0 40px rgba(0,245,255,0.6)' } },
+          }
+        }
+      }
+    }
+  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@500;700&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+
+    html[lang="ar"] body {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html[lang="ar"] h1,
+    html[lang="ar"] h2,
+    html[lang="ar"] h3,
+    html[lang="ar"] h4 {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .glass {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    #lightbox {
+      transition: opacity 0.3s ease;
+    }
+
+    #lightbox.hidden {
+      display: none;
+    }
+
+    #lightbox.visible {
+      display: flex;
+      opacity: 1;
+    }
+
+    .lang-btn {
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.9rem;
+      padding: 0 5px;
+      opacity: 0.7;
+      transition: all 0.3s;
+    }
+
+    .lang-btn:hover,
+    .lang-btn.active {
+      opacity: 1;
+      color: #00f5ff;
+      text-shadow: 0 0 10px rgba(0, 245, 255, 0.5);
+    }
+
+    .tab-btn.active {
+      border-color: #00f5ff;
+      background-color: #172033;
+      color: #ffffff;
+    }
+
+    .gallery-thumb {
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .gallery-thumb:hover {
+      border-color: #00f5ff;
+      transform: scale(1.04);
+    }
+
+    .gallery-thumb.selected {
+      border-color: #00f5ff;
+    }
+
+    .spec-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(0, 245, 255, 0.08);
+      border: 1px solid rgba(0, 245, 255, 0.25);
+      font-size: 0.75rem;
+      color: #00f5ff;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(0, 245, 255, 0.4);
+      }
+      50% {
+        box-shadow: 0 0 0 8px rgba(0, 245, 255, 0);
+      }
+    }
+
+    .pulse-dot {
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+  </style>
+</head>
+
+<body class="bg-darkbg text-white overflow-x-hidden selection:bg-accent selection:text-black">
+
+  <!-- Lightbox -->
+  <div id="lightbox"
+    class="fixed inset-0 z-50 bg-black/95 hidden items-center justify-center opacity-0 backdrop-blur-sm p-4">
+    <button onclick="closeLightbox()"
+      class="absolute top-6 right-6 text-white hover:text-accent transition text-4xl z-50 focus:outline-none"><i
+        class="fas fa-times"></i></button>
+    <div id="lightbox-content" class="max-w-6xl max-h-[90vh] w-full flex items-center justify-center relative"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 w-full z-40 glass border-b border-white/5" id="navbar">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="index.html" class="logo">
+        <img src="assets/img/logo.png" alt="Expertronics Logo" class="h-10 md:h-12 w-auto object-contain logo">
+      </a>
+      <div class="flex items-center space-x-8 text-sm font-medium tracking-wide">
+        <a href="index.html" class="text-accent hover:text-white transition" data-i18n="nav_return">
+          <i class="fas fa-arrow-left mr-2"></i> Retour à l'accueil
+        </a>
+        <div class="flex items-center gap-3 border-l border-white/20 pl-4">
+          <span class="lang-btn active" onclick="changeLanguage('fr')" id="btn-fr">FR</span>
+          <span class="lang-btn" onclick="changeLanguage('en')" id="btn-en">EN</span>
+          <span class="lang-btn" onclick="changeLanguage('ar')" id="btn-ar">AR</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="relative pt-32 pb-20 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-cyan-900/20 via-darkbg to-darkbg"></div>
+    <div class="absolute top-20 right-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[120px]"></div>
+    <div class="absolute bottom-0 left-0 w-64 h-64 bg-primary/30 rounded-full blur-[80px]"></div>
+    <div class="max-w-7xl mx-auto px-6 relative z-10 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="space-y-6">
+        <div class="spec-badge" data-i18n="badge_series">
+          <span class="w-2 h-2 rounded-full bg-accent pulse-dot"></span> Conception &amp; Fabrication Expertronics
+        </div>
+        <h1 class="text-5xl md:text-7xl font-bold leading-tight">
+          <span data-i18n="h1_title_1">Bobinoir</span><br>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent to-cyan-300"
+            data-i18n="h1_title_2">WINDING MACHINE</span>
+        </h1>
+        <p class="text-xl text-steel leading-relaxed" data-i18n="hero_desc">
+          Machine d'enroulement automatique 12 têtes en acier inoxydable conçue par Expertronics pour le bobinage de
+          ficelle agricole sur crochets de serre, avec écran tactile WECON et contrôle précis des longueurs.
+        </p>
+        <div class="flex flex-wrap gap-4 pt-4">
+          <a href="#contact"
+            class="px-8 py-3 bg-accent text-black font-bold rounded-lg hover:bg-white transition shadow-[0_0_20px_rgba(0,245,255,0.3)]"
+            data-i18n="hero_btn_quote">Demander un Devis</a>
+          <a href="#specs" class="px-8 py-3 border border-white/20 hover:bg-white/10 rounded-lg transition"
+            data-i18n="hero_btn_specs">Spécifications</a>
+        </div>
+        <div class="flex flex-wrap gap-6 pt-4 border-t border-white/10">
+          <div class="text-center">
+            <div class="text-3xl font-bold text-accent">12</div>
+            <div class="text-xs text-steel mt-1" data-i18n="metric_heads">Têtes (2×6)</div>
+          </div>
+          <div class="text-center">
+            <div class="text-3xl font-bold text-white">INOX</div>
+            <div class="text-xs text-steel mt-1" data-i18n="metric_material">Structure</div>
+          </div>
+          <div class="text-center">
+            <div class="text-3xl font-bold text-white">24/7</div>
+            <div class="text-xs text-steel mt-1" data-i18n="metric_support">Support SAV</div>
+          </div>
+        </div>
+      </div>
+      <div class="relative">
+        <div
+          class="relative rounded-2xl overflow-hidden border border-white/10 bg-surface shadow-2xl aspect-[4/3] group cursor-pointer"
+          onclick="openLightbox('image', document.getElementById('main-image').src)">
+          <img id="main-image" src="assets/img/Azura/2.jpeg"
+            class="object-cover w-full h-full transition duration-500 group-hover:scale-105"
+            alt="Bobinoir Winding Machine Expertronics - Pupitre inox et HMI WECON" loading="eager">
+          <div
+            class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-300 flex items-center justify-center">
+            <i
+              class="fas fa-expand text-accent text-4xl drop-shadow-lg transform scale-50 group-hover:scale-100 transition duration-300"></i>
+          </div>
+          <div
+            class="absolute bottom-4 left-4 bg-black/70 backdrop-blur px-4 py-2 rounded-lg text-sm border border-white/10 pointer-events-none">
+            <i class="fas fa-camera mr-2 text-accent"></i><span data-i18n="gallery_hint">Cliquez pour agrandir</span>
+          </div>
+          <div
+            class="absolute top-4 right-4 bg-accent text-black text-xs font-bold px-3 py-1 rounded-full pointer-events-none"
+            data-i18n="badge_new">Nouveau</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="py-10 border-b border-white/5 bg-surface/30">
+    <div class="max-w-7xl mx-auto px-6">
+      <p class="text-sm text-steel mb-4 uppercase tracking-widest font-bold" data-i18n="gallery_title">Galerie &amp;
+        Détails</p>
+      <div class="grid grid-cols-3 md:grid-cols-6 gap-3">
+        <div
+          class="gallery-thumb selected cursor-pointer rounded-xl overflow-hidden border border-accent/50 h-20 md:h-28 relative group"
+          onmouseover="swapMainImage(this)" onclick="openLightbox('image', this.querySelector('img').src)">
+          <img src="assets/img/Azura/2.jpeg" class="w-full h-full object-cover" alt="Pupitre de commande inox et HMI WECON">
+          <div
+            class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+            <i class="fas fa-expand text-white text-sm"></i>
+          </div>
+        </div>
+        <div
+          class="gallery-thumb cursor-pointer rounded-xl overflow-hidden border border-white/10 h-20 md:h-28 relative group"
+          onmouseover="swapMainImage(this)" onclick="openLightbox('image', this.querySelector('img').src)">
+          <img src="assets/img/Azura/6.jpeg" class="w-full h-full object-cover" alt="Vue d'ensemble du Bobinoir 12 têtes">
+          <div
+            class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+            <i class="fas fa-expand text-white text-sm"></i>
+          </div>
+        </div>
+        <div
+          class="gallery-thumb cursor-pointer rounded-xl overflow-hidden border border-white/10 h-20 md:h-28 relative group"
+          onmouseover="swapMainImage(this)" onclick="openLightbox('image', this.querySelector('img').src)">
+          <img src="assets/img/Azura/3.jpeg" class="w-full h-full object-cover" alt="Bobinoir en cours d'installation et de réglage">
+          <div
+            class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+            <i class="fas fa-expand text-white text-sm"></i>
+          </div>
+        </div>
+        <div
+          class="gallery-thumb cursor-pointer rounded-xl overflow-hidden border border-white/10 h-20 md:h-28 relative group"
+          onmouseover="swapMainImage(this)" onclick="openLightbox('image', this.querySelector('img').src)">
+          <img src="assets/img/Azura/1.jpg" class="w-full h-full object-cover" alt="Interface tactile WECON du Bobinoir">
+          <div
+            class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+            <i class="fas fa-expand text-white text-sm"></i>
+          </div>
+        </div>
+        <div
+          class="cursor-pointer rounded-xl overflow-hidden border border-white/10 bg-accent/10 flex items-center justify-center h-20 md:h-28 group hover:bg-accent hover:text-black transition text-white"
+          onclick="openLightbox('video', 'assets/img/Azura/4.mp4')">
+          <div class="text-center group-hover:scale-110 transition"><i class="fas fa-play-circle text-2xl mb-1"></i>
+            <p class="text-xs font-bold" data-i18n="gallery_video">Vidéo 1</p>
+          </div>
+        </div>
+        <div
+          class="cursor-pointer rounded-xl overflow-hidden border border-white/10 bg-accent/10 flex items-center justify-center h-20 md:h-28 group hover:bg-accent hover:text-black transition text-white"
+          onclick="openLightbox('video', 'assets/img/Azura/5.mp4')">
+          <div class="text-center group-hover:scale-110 transition"><i class="fas fa-play-circle text-2xl mb-1"></i>
+            <p class="text-xs font-bold" data-i18n="gallery_video2">Vidéo 2</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Description + Specs -->
+  <section class="py-20 bg-darkbg">
+    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-3 gap-16">
+      <div class="lg:col-span-2 space-y-8">
+        <h2 class="text-3xl font-bold border-l-4 border-accent pl-4" data-i18n="desc_title">Description Détaillée</h2>
+        <div class="text-steel space-y-6 text-lg leading-relaxed">
+          <p data-i18n="desc_p1">Le <strong class="text-white">Bobinoir (Winding Machine)</strong> est une machine
+            industrielle automatique conçue et fabriquée par Expertronics pour répondre aux besoins des exploitations
+            agricoles et serristes. Elle permet d'enrouler simultanément et avec précision la ficelle sur les crochets
+            de palissage.</p>
+          <p data-i18n="desc_p2">Équipée d'une <strong class="text-white">interface tactile WECON</strong> ergonomique,
+            la machine offre un réglage rapide de la longueur d'enroulement (ex. 10,00 m), un suivi en temps réel des
+            compteurs de production (Compteur 1 / Cible 1, Compteur 2 / Cible 2, Total Jour et Total crochets), ainsi
+            que le passage instantané entre mode Manuel et Automatique.</p>
+          <p data-i18n="desc_p3">Sa structure robuste en <strong class="text-white">acier inoxydable</strong> intègre
+            deux zones indépendantes motorisées de 6 têtes chacune (12 postes au total), permettant d'adapter la cadence
+            selon le nombre d'opérateurs présents sur la ligne.</p>
+          <p><strong data-i18n="desc_list_title" class="text-white">Caractéristiques principales :</strong></p>
+          <ul class="list-disc ml-5 space-y-2 marker:text-accent">
+            <li data-i18n="feat_1">Châssis complet en acier inoxydable adapté à l'environnement agricole et humide.</li>
+            <li data-i18n="feat_2">12 postes d'enroulement répartis en 2 zones motorisées indépendantes (Gauche / Droite).</li>
+            <li data-i18n="feat_3">4 modes de fonctionnement sélectionnables sur écran : GEAR ×12, GEAR 2×6, GEAR ×6 (G) et GEAR ×6 (D).</li>
+            <li data-i18n="feat_4">Longueur de ficelle programmable avec arrêt automatique dès l'atteinte de la cible.</li>
+            <li data-i18n="feat_5">Double compteur de production, total journalier et compteur global de crochets avec remise à zéro (RAZ).</li>
+            <li data-i18n="feat_6">Guide-fils de précision et poulies de tension pour un enroulement régulier sans nœuds.</li>
+            <li data-i18n="feat_7">Sécurité renforcée : arrêt d'urgence, voyant défaut et sectionneur général verrouillable.</li>
+          </ul>
+        </div>
+        <h3 class="text-2xl font-bold mt-10 mb-6" data-i18n="points_forts">Points Forts</h3>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="flex gap-4">
+            <div
+              class="w-12 h-12 rounded-full bg-surface border border-white/10 flex items-center justify-center text-accent text-xl shrink-0">
+              <i class="fas fa-sliders"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white" data-i18n="feat_title_1">Écran Tactile WECON</h4>
+              <p class="text-sm text-steel" data-i18n="feat_desc_1">Interface intuitive avec réglages rapides, modes et
+                compteurs en temps réel.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div
+              class="w-12 h-12 rounded-full bg-surface border border-white/10 flex items-center justify-center text-accent text-xl shrink-0">
+              <i class="fas fa-gauge-high"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white" data-i18n="feat_title_2">Cadence Flexible</h4>
+              <p class="text-sm text-steel" data-i18n="feat_desc_2">Exploitation en 12 têtes simultanées, 2×6 ou 6 têtes
+                d'un seul côté selon l'équipe.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div
+              class="w-12 h-12 rounded-full bg-surface border border-white/10 flex items-center justify-center text-accent text-xl shrink-0">
+              <i class="fas fa-ruler"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white" data-i18n="feat_title_3">Longueur Précise</h4>
+              <p class="text-sm text-steel" data-i18n="feat_desc_3">Enroulement mesuré au centimètre près pour limiter
+                les pertes de ficelle.</p>
+            </div>
+          </div>
+          <div class="flex gap-4">
+            <div
+              class="w-12 h-12 rounded-full bg-surface border border-white/10 flex items-center justify-center text-accent text-xl shrink-0">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <div>
+              <h4 class="font-bold text-white" data-i18n="feat_title_4">Construction Inox &amp; Sécurité</h4>
+              <p class="text-sm text-steel" data-i18n="feat_desc_4">Châssis anticorrosion, arrêt d'urgence et voyant de
+                défaut intégré.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Spec Sheet -->
+      <div id="specs" class="lg:col-span-1">
+        <div class="glass p-8 rounded-2xl border border-accent/20 sticky top-24">
+          <h3 class="text-2xl font-bold mb-6" data-i18n="specs_title">Fiche Technique</h3>
+          <div class="space-y-4">
+            <div class="flex justify-between border-b border-white/10 pb-2"><span class="text-steel"
+                data-i18n="spec_model">Modèle</span><span class="font-mono text-accent text-right">Bobinoir 12</span></div>
+            <div class="flex justify-between border-b border-white/10 pb-2"><span class="text-steel"
+                data-i18n="spec_heads">Postes</span><span class="font-mono text-white text-right">12 (2×6)</span></div>
+            <div class="flex justify-between border-b border-white/10 pb-2"><span class="text-steel"
+                data-i18n="spec_modes">Modes</span><span class="font-mono text-white text-right">x12 / 2×6 / x6</span>
+            </div>
+            <div class="flex justify-between border-b border-white/10 pb-2"><span class="text-steel"
+                data-i18n="spec_hmi">Interface HMI</span><span class="font-mono text-white text-right">Tactile WECON</span></div>
+            <div class="flex justify-between border-b border-white/10 pb-2"><span class="text-steel"
+                data-i18n="spec_drive">Motorisation</span><span class="font-mono text-white text-right">Double moteur</span></div>
+            <div class="flex justify-between border-b border-white/10 pb-2"><span class="text-steel"
+                data-i18n="spec_material">Matériau</span><span class="font-mono text-white text-right">Acier Inox</span></div>
+            <div class="flex justify-between border-b border-white/10 pb-2"><span class="text-steel"
+                data-i18n="spec_counting">Comptage</span><span class="font-mono text-white text-right">Longueur + Cibles</span>
+            </div>
+            <div class="flex justify-between border-b border-white/10 pb-2"><span class="text-steel"
+                data-i18n="spec_safety">Sécurité</span><span class="font-mono text-white text-right">AU + Voyant défaut</span>
+            </div>
+            <div class="flex justify-between border-b border-white/10 pb-2"><span class="text-steel"
+                data-i18n="spec_control">Fonctionnement</span><span class="font-mono text-white text-right">Manuel / Auto</span></div>
+          </div>
+          <div class="mt-8 pt-6 border-t border-white/10">
+            <p class="text-xs text-steel mb-4" data-i18n="specs_note">* Nombre de têtes et longueur d'enroulement
+              configurables selon vos besoins.</p>
+            <a href="#contact"
+              class="block w-full text-center py-3 bg-accent/10 hover:bg-accent hover:text-black border border-accent/30 rounded-lg transition text-sm font-bold text-accent"
+              data-i18n="btn_consult">
+              <i class="fas fa-calculator mr-2"></i> Dimensionner mon projet
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Tabs -->
+  <section id="details" class="py-24 bg-surface/20 scroll-mt-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl font-bold mb-12 text-center" data-i18n="details_title">Modules Techniques</h2>
+      <div class="grid lg:grid-cols-3 gap-12">
+        <div class="lg:col-span-1">
+          <div class="flex flex-col gap-3 sticky top-24">
+            <button class="tab-btn p-5 rounded-xl border border-white/10 text-left active"
+              onclick="openTab(this,'commande')">
+              <h3 class="font-bold text-xl mb-1" data-i18n="tab_1_title">Pupitre &amp; Interface HMI</h3>
+              <p class="text-sm text-steel" data-i18n="tab_1_sub">Écran tactile WECON, modes et compteurs.</p>
+            </button>
+            <button class="tab-btn p-5 rounded-xl border border-white/10 text-left"
+              onclick="openTab(this,'mecanique')">
+              <h3 class="font-bold text-xl mb-1" data-i18n="tab_2_title">Mécanique &amp; Enroulement</h3>
+              <p class="text-sm text-steel" data-i18n="tab_2_sub">Châssis inox 12 têtes, guides et poulies.</p>
+            </button>
+            <button class="tab-btn p-5 rounded-xl border border-white/10 text-left" onclick="openTab(this,'securite')">
+              <h3 class="font-bold text-xl mb-1" data-i18n="tab_3_title">Sécurité &amp; Exploitation</h3>
+              <p class="text-sm text-steel" data-i18n="tab_3_sub">Arrêt d'urgence, sectionneur et signalisation.</p>
+            </button>
+          </div>
+        </div>
+        <div class="lg:col-span-2 p-8 rounded-2xl border border-accent/20 shadow-xl bg-surface/30">
+          <div id="commande" class="tab-content block">
+            <h3 class="text-3xl font-bold mb-4 text-accent" data-i18n="tab_1_title">Pupitre &amp; Interface HMI</h3>
+            <p class="text-lg text-steel mb-8" data-i18n="tab_1_desc">Le pupitre en acier inoxydable intègre un écran
+              tactile WECON permettant aux opérateurs de lancer, arrêter et paramétrer la machine en quelques secondes.
+              Les 4 configurations (GEAR ×12, 2×6, ×6 G et ×6 D) offrent une flexibilité totale.</p>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="space-y-3">
+                <h4 class="font-bold text-white uppercase text-sm tracking-wider border-b border-white/10 pb-2 mb-2"
+                  data-i18n="specs_title">Spécifications</h4>
+                <div class="flex justify-between"><span class="text-steel">HMI</span><span
+                    class="font-mono text-white">WECON Tactile</span></div>
+                <div class="flex justify-between"><span class="text-steel">Modes</span><span
+                    class="font-mono text-white">Manuel / Auto</span></div>
+                <div class="flex justify-between"><span class="text-steel">Zones</span><span
+                    class="font-mono text-white">GEAR x12 / 2×6 / x6</span></div>
+                <div class="flex justify-between"><span class="text-steel">Boutons</span><span
+                    class="font-mono text-white">MARCHE / ARRÊT / RAZ</span></div>
+              </div>
+              <div>
+                <h4 class="font-bold text-white uppercase text-sm tracking-wider border-b border-white/10 pb-2 mb-2"
+                  data-i18n="tab_features">Fonctionnalités</h4>
+                <ul class="space-y-2 text-steel list-disc ml-5 marker:text-accent">
+                  <li data-i18n="tab_1_f1">Réglage de la longueur d'enroulement (ex. 10,00 m)</li>
+                  <li data-i18n="tab_1_f2">Compteur 1 / Cible 1 et Compteur 2 / Cible 2 indépendants</li>
+                  <li data-i18n="tab_1_f3">Suivi du total journalier et du total crochets</li>
+                  <li data-i18n="tab_1_f4">Menu Réglages protégé pour les paramètres machine</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div id="mecanique" class="tab-content hidden">
+            <h3 class="text-3xl font-bold mb-4 text-accent" data-i18n="tab_2_title">Mécanique &amp; Enroulement</h3>
+            <p class="text-lg text-steel mb-8" data-i18n="tab_2_desc">Le châssis entièrement en inox supporte 12 axes
+              d'enroulement répartis en deux sections indépendantes de 6 têtes. Des guide-fils et poulies de tension
+              maintiennent une tension constante sur la ficelle issue des bobines mères.</p>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="space-y-3">
+                <h4 class="font-bold text-white uppercase text-sm tracking-wider border-b border-white/10 pb-2 mb-2"
+                  data-i18n="specs_title">Spécifications</h4>
+                <div class="flex justify-between"><span class="text-steel">Structure</span><span
+                    class="font-mono text-white">Acier Inoxydable</span></div>
+                <div class="flex justify-between"><span class="text-steel">Capacité</span><span
+                    class="font-mono text-white">12 têtes (6G + 6D)</span></div>
+                <div class="flex justify-between"><span class="text-steel">Entraînement</span><span
+                    class="font-mono text-white">2 motoréducteurs</span></div>
+                <div class="flex justify-between"><span class="text-steel">Consommable</span><span
+                    class="font-mono text-white">Ficelle agricole</span></div>
+              </div>
+              <div>
+                <h4 class="font-bold text-white uppercase text-sm tracking-wider border-b border-white/10 pb-2 mb-2"
+                  data-i18n="tab_features">Fonctionnalités</h4>
+                <ul class="space-y-2 text-steel list-disc ml-5 marker:text-accent">
+                  <li data-i18n="tab_2_f1">Enroulement simultané à tension maîtrisée</li>
+                  <li data-i18n="tab_2_f2">Guide-fils alignés pour un dévidage fluide des bobines</li>
+                  <li data-i18n="tab_2_f3">Maintenance simplifiée et accès rapide aux paliers</li>
+                  <li data-i18n="tab_2_f4">Pieds stabilisateurs adaptés au travail en atelier ou serre</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div id="securite" class="tab-content hidden">
+            <h3 class="text-3xl font-bold mb-4 text-accent" data-i18n="tab_3_title">Sécurité &amp; Exploitation</h3>
+            <p class="text-lg text-steel mb-8" data-i18n="tab_3_desc">Conçue pour un usage intensif en environnement de
+              production, la machine intègre tous les éléments de sécurité essentiels pour protéger les opérateurs et
+              assurer une disponibilité maximale.</p>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="space-y-3">
+                <h4 class="font-bold text-white uppercase text-sm tracking-wider border-b border-white/10 pb-2 mb-2"
+                  data-i18n="specs_title">Équipements</h4>
+                <div class="flex justify-between"><span class="text-steel">Arrêt urgence</span><span
+                    class="font-mono text-white">Coup-de-poing</span></div>
+                <div class="flex justify-between"><span class="text-steel">Alimentation</span><span
+                    class="font-mono text-white">Sectionneur POWER</span></div>
+                <div class="flex justify-between"><span class="text-steel">Signalisation</span><span
+                    class="font-mono text-white">Voyant DÉFAUT</span></div>
+                <div class="flex justify-between"><span class="text-steel">Commandes</span><span
+                    class="font-mono text-white">ON / OFF dédiés</span></div>
+              </div>
+              <div>
+                <h4 class="font-bold text-white uppercase text-sm tracking-wider border-b border-white/10 pb-2 mb-2"
+                  data-i18n="tab_features">Fonctionnalités</h4>
+                <ul class="space-y-2 text-steel list-disc ml-5 marker:text-accent">
+                  <li data-i18n="tab_3_f1">Bouton d'arrêt d'urgence accessible en façade</li>
+                  <li data-i18n="tab_3_f2">Sectionneur général rotatif pour consignation sécurisée</li>
+                  <li data-i18n="tab_3_f3">Pictogrammes de prévention sur les zones mobiles</li>
+                  <li data-i18n="tab_3_f4">Support technique et SAV local Expertronics</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-steel mt-8 border-t border-white/10 pt-4" data-i18n="specs_note2">* Toutes nos machines
+            sont adaptables sur mesure (nombre de têtes, vitesse, longueur et interface client).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-20 relative overflow-hidden">
+    <div class="absolute inset-0 bg-accent/5"></div>
+    <div class="max-w-4xl mx-auto px-6 text-center relative z-10">
+      <h2 class="text-4xl font-bold mb-6" data-i18n="contact_h2">Intéressé par le Bobinoir (Winding Machine) ?</h2>
+      <p class="text-steel mb-8" data-i18n="contact_desc">Nos ingénieurs sont disponibles pour une démonstration ou pour
+        adapter la machine à vos besoins de production. Décrivez votre projet et recevez une étude personnalisée.</p>
+      <div class="relative max-w-2xl mx-auto">
+        <form id="bobinoirForm" action="https://formsubmit.co/ajax/rachidballa@gmail.com" method="POST"
+          class="glass p-8 rounded-2xl text-left">
+          <input type="hidden" name="_subject" value="Nouvelle demande : Bobinoir Winding Machine">
+          <input type="hidden" name="_captcha" value="false">
+          <div class="grid md:grid-cols-2 gap-4 mb-4">
+            <div><input type="text" name="nom" required data-i18n-placeholder="form_name_ph" placeholder="Nom complet"
+                class="w-full bg-darkbg/50 border border-white/10 rounded p-3 text-white focus:border-accent outline-none transition">
+            </div>
+            <div><input type="text" name="entreprise" data-i18n-placeholder="form_company_ph"
+                placeholder="Entreprise / Exploitation"
+                class="w-full bg-darkbg/50 border border-white/10 rounded p-3 text-white focus:border-accent outline-none transition">
+            </div>
+          </div>
+          <input type="email" name="email" required data-i18n-placeholder="form_email_ph" placeholder="Email"
+            class="w-full bg-darkbg/50 border border-white/10 rounded p-3 mb-4 text-white focus:border-accent outline-none transition">
+          <textarea name="message" rows="3" data-i18n-placeholder="form_msg_ph"
+            placeholder="Décrivez votre besoin (nombre de têtes, longueur de ficelle, cadence...)"
+            class="w-full bg-darkbg/50 border border-white/10 rounded p-3 mb-4 text-white focus:border-accent outline-none transition"></textarea>
+          <button type="submit" id="bobinoirBtn"
+            class="w-full bg-accent text-black font-bold py-4 rounded hover:bg-white transition flex justify-center items-center gap-2">
+            <span data-i18n="form_btn_send">Envoyer la demande</span> <i class="fas fa-paper-plane"></i>
+          </button>
+        </form>
+        <div id="bobinoirSuccess"
+          class="hidden absolute inset-0 bg-surface/95 backdrop-blur-xl rounded-2xl flex-col items-center justify-center z-20 border border-accent/20 p-6">
+          <div
+            class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-black text-3xl mb-4 shadow-[0_0_15px_rgba(34,197,94,0.5)]">
+            <i class="fas fa-check"></i>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-2" data-i18n="msg_sent_title">Demande Reçue !</h3>
+          <p class="text-steel text-sm mb-6" data-i18n="msg_sent_desc">Nous avons bien reçu votre demande. Un
+            spécialiste vous contactera très bientôt.</p>
+          <button onclick="resetBobinoirForm()"
+            class="px-6 py-2 border border-white/20 rounded-lg hover:bg-white/10 transition text-sm text-white"
+            data-i18n="msg_sent_btn">Fermer</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-black py-8 border-t border-white/10 text-center text-steel text-sm">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
+      <p data-i18n="footer_rights">&copy; 2026 Expertronics Industrial. Tous droits réservés.</p>
+      <div class="mt-4 md:mt-0 space-x-6">
+        <a href="index.html" class="hover:text-white" data-i18n="footer_home">Accueil</a>
+        <a href="index.html#contact" class="hover:text-white" data-i18n="footer_contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script>
+    const translations = {
+      fr: {
+        meta_desc: "Bobinoir automatique (Winding Machine) conçu et fabriqué par Expertronics. Châssis inox 12 têtes (2×6), écran tactile WECON, modes GEAR x12 / 2×6 / x6. Agadir, Maroc.",
+        page_title: "Bobinoir - Winding Machine | Expertronics",
+        nav_return: "Retour à l'accueil",
+        badge_series: "Conception & Fabrication Expertronics",
+        badge_new: "Nouveau",
+        h1_title_1: "Bobinoir", h1_title_2: "WINDING MACHINE",
+        hero_desc: "Machine d'enroulement automatique 12 têtes en acier inoxydable conçue par Expertronics pour le bobinage de ficelle agricole sur crochets de serre, avec écran tactile WECON et contrôle précis des longueurs.",
+        hero_btn_quote: "Demander un Devis", hero_btn_specs: "Spécifications",
+        metric_heads: "Têtes (2×6)", metric_material: "Structure", metric_support: "Support SAV",
+        gallery_hint: "Cliquez pour agrandir", gallery_title: "Galerie & Détails",
+        gallery_video: "Vidéo 1", gallery_video2: "Vidéo 2",
+        desc_title: "Description Détaillée",
+        desc_p1: "Le Bobinoir (Winding Machine) est une machine industrielle automatique conçue et fabriquée par Expertronics pour répondre aux besoins des exploitations agricoles et serristes. Elle permet d'enrouler simultanément et avec précision la ficelle sur les crochets de palissage.",
+        desc_p2: "Équipée d'une interface tactile WECON ergonomique, la machine offre un réglage rapide de la longueur d'enroulement (ex. 10,00 m), un suivi en temps réel des compteurs de production (Compteur 1 / Cible 1, Compteur 2 / Cible 2, Total Jour et Total crochets), ainsi que le passage instantané entre mode Manuel et Automatique.",
+        desc_p3: "Sa structure robuste en acier inoxydable intègre deux zones indépendantes motorisées de 6 têtes chacune (12 postes au total), permettant d'adapter la cadence selon le nombre d'opérateurs présents sur la ligne.",
+        desc_list_title: "Caractéristiques principales :",
+        feat_1: "Châssis complet en acier inoxydable adapté à l'environnement agricole et humide.",
+        feat_2: "12 postes d'enroulement répartis en 2 zones motorisées indépendantes (Gauche / Droite).",
+        feat_3: "4 modes de fonctionnement sélectionnables sur écran : GEAR ×12, GEAR 2×6, GEAR ×6 (G) et GEAR ×6 (D).",
+        feat_4: "Longueur de ficelle programmable avec arrêt automatique dès l'atteinte de la cible.",
+        feat_5: "Double compteur de production, total journalier et compteur global de crochets avec remise à zéro (RAZ).",
+        feat_6: "Guide-fils de précision et poulies de tension pour un enroulement régulier sans nœuds.",
+        feat_7: "Sécurité renforcée : arrêt d'urgence, voyant défaut et sectionneur général verrouillable.",
+        points_forts: "Points Forts",
+        feat_title_1: "Écran Tactile WECON", feat_desc_1: "Interface intuitive avec réglages rapides, modes et compteurs en temps réel.",
+        feat_title_2: "Cadence Flexible", feat_desc_2: "Exploitation en 12 têtes simultanées, 2×6 ou 6 têtes d'un seul côté selon l'équipe.",
+        feat_title_3: "Longueur Précise", feat_desc_3: "Enroulement mesuré au centimètre près pour limiter les pertes de ficelle.",
+        feat_title_4: "Construction Inox & Sécurité", feat_desc_4: "Châssis anticorrosion, arrêt d'urgence et voyant de défaut intégré.",
+        specs_title: "Fiche Technique", spec_model: "Modèle", spec_heads: "Postes", spec_modes: "Modes", spec_hmi: "Interface HMI", spec_drive: "Motorisation", spec_material: "Matériau", spec_counting: "Comptage", spec_safety: "Sécurité", spec_control: "Fonctionnement",
+        specs_note: "* Nombre de têtes et longueur d'enroulement configurables selon vos besoins.", btn_consult: "Dimensionner mon projet",
+        details_title: "Modules Techniques",
+        tab_1_title: "Pupitre & Interface HMI", tab_1_sub: "Écran tactile WECON, modes et compteurs.",
+        tab_2_title: "Mécanique & Enroulement", tab_2_sub: "Châssis inox 12 têtes, guides et poulies.",
+        tab_3_title: "Sécurité & Exploitation", tab_3_sub: "Arrêt d'urgence, sectionneur et signalisation.",
+        tab_features: "Fonctionnalités",
+        tab_1_desc: "Le pupitre en acier inoxydable intègre un écran tactile WECON permettant aux opérateurs de lancer, arrêter et paramétrer la machine en quelques secondes. Les 4 configurations (GEAR ×12, 2×6, ×6 G et ×6 D) offrent une flexibilité totale.",
+        tab_1_f1: "Réglage de la longueur d'enroulement (ex. 10,00 m)",
+        tab_1_f2: "Compteur 1 / Cible 1 et Compteur 2 / Cible 2 indépendants",
+        tab_1_f3: "Suivi du total journalier et du total crochets",
+        tab_1_f4: "Menu Réglages protégé pour les paramètres machine",
+        tab_2_desc: "Le châssis entièrement en inox supporte 12 axes d'enroulement répartis en deux sections indépendantes de 6 têtes. Des guide-fils et poulies de tension maintiennent une tension constante sur la ficelle issue des bobines mères.",
+        tab_2_f1: "Enroulement simultané à tension maîtrisée",
+        tab_2_f2: "Guide-fils alignés pour un dévidage fluide des bobines",
+        tab_2_f3: "Maintenance simplifiée et accès rapide aux paliers",
+        tab_2_f4: "Pieds stabilisateurs adaptés au travail en atelier ou serre",
+        tab_3_desc: "Conçue pour un usage intensif en environnement de production, la machine intègre tous les éléments de sécurité essentiels pour protéger les opérateurs et assurer une disponibilité maximale.",
+        tab_3_f1: "Bouton d'arrêt d'urgence accessible en façade",
+        tab_3_f2: "Sectionneur général rotatif pour consignation sécurisée",
+        tab_3_f3: "Pictogrammes de prévention sur les zones mobiles",
+        tab_3_f4: "Support technique et SAV local Expertronics",
+        specs_note2: "* Toutes nos machines sont adaptables sur mesure (nombre de têtes, vitesse, longueur et interface client).",
+        contact_h2: "Intéressé par le Bobinoir (Winding Machine) ?", contact_desc: "Nos ingénieurs sont disponibles pour une démonstration ou pour adapter la machine à vos besoins de production. Décrivez votre projet et recevez une étude personnalisée.",
+        form_name_ph: "Nom complet", form_company_ph: "Entreprise / Exploitation", form_email_ph: "Email", form_msg_ph: "Décrivez votre besoin (nombre de têtes, longueur de ficelle, cadence...)", form_btn_send: "Envoyer la demande", form_btn_sending: "Envoi...",
+        msg_sent_title: "Demande Reçue !", msg_sent_desc: "Nous avons bien reçu votre demande. Un spécialiste vous contactera très bientôt.", msg_sent_btn: "Fermer",
+        footer_rights: "© 2026 Expertronics Industrial. Tous droits réservés.", footer_home: "Accueil", footer_contact: "Contact"
+      },
+      en: {
+        meta_desc: "Automatic Winding Machine (Bobinoir) designed and manufactured by Expertronics. 12-head (2×6) stainless steel frame, WECON touchscreen HMI, GEAR x12 / 2×6 / x6 modes. Agadir, Morocco.",
+        page_title: "Bobinoir - Winding Machine | Expertronics",
+        nav_return: "Back to Home",
+        badge_series: "Expertronics Design & Manufacturing",
+        badge_new: "New",
+        h1_title_1: "Bobinoir", h1_title_2: "WINDING MACHINE",
+        hero_desc: "12-head automatic stainless steel winding machine designed by Expertronics for winding agricultural twine onto greenhouse hooks, with a WECON touchscreen HMI and precise length control.",
+        hero_btn_quote: "Request a Quote", hero_btn_specs: "Specifications",
+        metric_heads: "Heads (2×6)", metric_material: "Frame", metric_support: "After-Sales",
+        gallery_hint: "Click to enlarge", gallery_title: "Gallery & Details",
+        gallery_video: "Video 1", gallery_video2: "Video 2",
+        desc_title: "Detailed Description",
+        desc_p1: "The Bobinoir (Winding Machine) is an automatic industrial machine designed and manufactured by Expertronics for agricultural and greenhouse operations. It simultaneously and accurately winds twine onto trellising hooks.",
+        desc_p2: "Equipped with an ergonomic WECON touchscreen interface, the machine offers quick winding length configuration (e.g. 10.00 m), real-time production counters (Counter 1 / Target 1, Counter 2 / Target 2, Daily Total and Total Hooks), and instant switching between Manual and Automatic modes.",
+        desc_p3: "Its robust stainless steel frame features two independent motorized zones of 6 heads each (12 stations total), allowing operators to match production speed to the team size on the line.",
+        desc_list_title: "Main Features:",
+        feat_1: "Full stainless steel frame suited for agricultural and humid environments.",
+        feat_2: "12 winding stations split into 2 independent motorized zones (Left / Right).",
+        feat_3: "4 selectable operating modes on screen: GEAR ×12, GEAR 2×6, GEAR ×6 (L) and GEAR ×6 (R).",
+        feat_4: "Programmable twine length with automatic stop when target is reached.",
+        feat_5: "Dual production counters, daily total and total hooks counter with reset (RAZ).",
+        feat_6: "Precision twine guides and tension pulleys for smooth, tangle-free winding.",
+        feat_7: "Enhanced safety: emergency stop, fault indicator light and lockable main power switch.",
+        points_forts: "Key Strengths",
+        feat_title_1: "WECON Touchscreen HMI", feat_desc_1: "Intuitive interface with quick settings, operating modes and real-time counters.",
+        feat_title_2: "Flexible Throughput", feat_desc_2: "Run all 12 heads simultaneously, 2×6, or 6 heads on one side depending on staffing.",
+        feat_title_3: "Accurate Length", feat_desc_3: "Centimeter-accurate winding to minimize twine waste.",
+        feat_title_4: "Stainless Steel & Safety", feat_desc_4: "Corrosion-resistant frame, emergency stop and built-in fault indicator.",
+        specs_title: "Technical Sheet", spec_model: "Model", spec_heads: "Stations", spec_modes: "Modes", spec_hmi: "HMI Interface", spec_drive: "Drive", spec_material: "Material", spec_counting: "Counting", spec_safety: "Safety", spec_control: "Operation",
+        specs_note: "* Number of heads and winding length can be customized to your needs.", btn_consult: "Size my project",
+        details_title: "Technical Modules",
+        tab_1_title: "Control Console & HMI", tab_1_sub: "WECON touchscreen, modes and counters.",
+        tab_2_title: "Mechanics & Winding", tab_2_sub: "12-head stainless frame, guides and pulleys.",
+        tab_3_title: "Safety & Operation", tab_3_sub: "Emergency stop, isolator switch and indicators.",
+        tab_features: "Features",
+        tab_1_desc: "The stainless steel console houses a WECON touchscreen enabling operators to start, stop and configure the machine in seconds. The 4 modes (GEAR ×12, 2×6, ×6 L and ×6 R) provide complete flexibility.",
+        tab_1_f1: "Adjustable winding length (e.g. 10.00 m)",
+        tab_1_f2: "Independent Counter 1 / Target 1 and Counter 2 / Target 2",
+        tab_1_f3: "Daily total and overall hooks production tracking",
+        tab_1_f4: "Protected Settings menu for machine parameters",
+        tab_2_desc: "The all-stainless-steel frame supports 12 winding spindles split into two independent 6-head sections. Guides and tension pulleys maintain consistent twine tension from the supply spools.",
+        tab_2_f1: "Simultaneous winding with controlled tension",
+        tab_2_f2: "Aligned twine guides for smooth spool feeding",
+        tab_2_f3: "Easy maintenance with quick access to bearings",
+        tab_2_f4: "Sturdy feet suited for workshop or greenhouse floors",
+        tab_3_desc: "Built for intensive production use, the machine integrates all essential safety components to protect operators and ensure maximum uptime.",
+        tab_3_f1: "Front-mounted emergency stop button",
+        tab_3_f2: "Rotary main POWER isolator for safe lockout",
+        tab_3_f3: "Warning decals on moving zones",
+        tab_3_f4: "Local Expertronics technical support & after-sales service",
+        specs_note2: "* All machines can be custom built (head count, speed, length and client-branded interface).",
+        contact_h2: "Interested in the Winding Machine (Bobinoir)?", contact_desc: "Our engineers are available for a demonstration or to tailor the machine to your production needs. Describe your project for a custom quote.",
+        form_name_ph: "Full name", form_company_ph: "Company / Farm", form_email_ph: "Email", form_msg_ph: "Describe your needs (heads, twine length, output...)", form_btn_send: "Send Request", form_btn_sending: "Sending...",
+        msg_sent_title: "Request Received!", msg_sent_desc: "We have received your request. A specialist will contact you shortly.", msg_sent_btn: "Close",
+        footer_rights: "© 2026 Expertronics Industrial. All rights reserved.", footer_home: "Home", footer_contact: "Contact"
+      },
+      ar: {
+        meta_desc: "آلة لف الخيوط (Bobinoir / Winding Machine) الأوتوماتيكية من تصميم وتصنيع إكسبيرترونيكس. هيكل من الفولاذ المقاوم للصدأ 12 رأسًا (2×6)، شاشة لمس WECON.",
+        page_title: "آلة لف الخيوط - Winding Machine | إكسبيرترونيكس",
+        nav_return: "العودة إلى الرئيسية",
+        badge_series: "تصميم وتصنيع إكسبيرترونيكس",
+        badge_new: "جديد",
+        h1_title_1: "آلة لف الخيوط", h1_title_2: "WINDING MACHINE",
+        hero_desc: "آلة لف أوتوماتيكية بـ 12 رأسًا من الفولاذ المقاوم للصدأ من تصميم وتصنيع إكسبيرترونيكس للف الخيوط الزراعية على خطافات البيوت المحمية، مع شاشة لمس WECON وتحكم دقيق في الطول.",
+        hero_btn_quote: "طلب عرض سعر", hero_btn_specs: "المواصفات",
+        metric_heads: "رؤوس (2×6)", metric_material: "الهيكل", metric_support: "دعم ما بعد البيع",
+        gallery_hint: "انقر للتكبير", gallery_title: "المعرض والتفاصيل",
+        gallery_video: "فيديو 1", gallery_video2: "فيديو 2",
+        desc_title: "وصف مفصل",
+        desc_p1: "آلة لف الخيوط (Bobinoir / Winding Machine) هي آلة صناعية أوتوماتيكية من تصميم وتصنيع إكسبيرترونيكس لتلبية احتياجات الضيعات الفلاحية والبيوت المحمية. تتيح لف الخيط بدقة وفي وقت واحد على خطافات التربيط.",
+        desc_p2: "مزودة بواجهة لمس WECON مريحة، تتيح الآلة ضبط طول اللف بسرعة (مثل 10.00 م)، ومتابعة العدادات في الوقت الفعلي (العداد 1 / الهدف 1، العداد 2 / الهدف 2، إجمالي اليوم وإجمالي الخطافات)، مع التبديل الفوري بين الوضع اليدوي والأوتوماتيكي.",
+        desc_p3: "يضم هيكلها القوي المصنوع من الفولاذ المقاوم للصدأ منطقتين مستقلتين بمحركين، كل منهما بـ 6 رؤوس (12 محطة إجمالاً)، مما يسمح بملاءمة وتيرة العمل مع عدد العمال.",
+        desc_list_title: "الخصائص الرئيسية:",
+        feat_1: "هيكل كامل من الفولاذ المقاوم للصدأ مناسب للبيئة الفلاحية والرطبة.",
+        feat_2: "12 محطة لف موزعة على منطقتين مستقلتين بمحركين (يسار / يمين).",
+        feat_3: "4 أوضاع تشغيل قابلة للاختيار على الشاشة: GEAR ×12 و 2×6 و ×6 (يسار) و ×6 (يمين).",
+        feat_4: "طول خيط قابل للبرمجة مع توقف تلقائي عند الوصول إلى الهدف.",
+        feat_5: "عدادان للإنتاج، إجمالي يومي وعداد شامل للخطافات مع زر التصفير (RAZ).",
+        feat_6: "موجهات خيط دقيقة وبكرات شد لضمان لف منتظم بدون تشابك.",
+        feat_7: "أمان معزز: زر إيقاف طوارئ، مصباح عطل وقاطع طاقة رئيسي.",
+        points_forts: "نقاط القوة",
+        feat_title_1: "شاشة لمس WECON", feat_desc_1: "واجهة سهلة الاستخدام مع إعدادات سريعة وأوضاع وعدادات في الوقت الفعلي.",
+        feat_title_2: "وتيرة مرنة", feat_desc_2: "تشغيل 12 رأسًا في وقت واحد أو 2×6 أو 6 رؤوس في جانب واحد حسب الفريق.",
+        feat_title_3: "طول دقيق", feat_desc_3: "لف مقاس بدقة السنتيمتر لتقليل هدر الخيوط.",
+        feat_title_4: "فولاذ مقاوم للصدأ وأمان", feat_desc_4: "هيكل مقاوم للتآكل، إيقاف طوارئ ومؤشر عطل مدمج.",
+        specs_title: "البطاقة التقنية", spec_model: "الموديل", spec_heads: "المحطات", spec_modes: "الأوضاع", spec_hmi: "واجهة HMI", spec_drive: "المحركات", spec_material: "المادة", spec_counting: "العد", spec_safety: "الأمان", spec_control: "التشغيل",
+        specs_note: "* عدد الرؤوس وطول اللف قابلان للتخصيص حسب احتياجاتكم.", btn_consult: "تحديد احتياجات مشروعي",
+        details_title: "الوحدات التقنية",
+        tab_1_title: "لوحة التحكم وشاشة HMI", tab_1_sub: "شاشة لمس WECON، الأوضاع والعدادات.",
+        tab_2_title: "الميكانيك واللف", tab_2_sub: "هيكل إينوكس 12 رأسًا، الموجهات والبكرات.",
+        tab_3_title: "الأمان والتشغيل", tab_3_sub: "إيقاف طوارئ، قاطع رئيسي ومؤشرات.",
+        tab_features: "الميزات",
+        tab_1_desc: "تضم لوحة التحكم المصنوعة من الفولاذ المقاوم للصدأ شاشة لمس WECON تتيح للمشغلين التشغيل والإيقاف والبرمجة في ثوانٍ، مع 4 أوضاع تشغيل مرنة.",
+        tab_1_f1: "ضبط طول اللف (مثلاً 10.00 متر)",
+        tab_1_f2: "عداد 1 / هدف 1 وعداد 2 / هدف 2 مستقلان",
+        tab_1_f3: "تتبع الإنتاج اليومي وإجمالي الخطافات",
+        tab_1_f4: "قائمة إعدادات لضبط معاملات الآلة",
+        tab_2_desc: "يدعم الهيكل المصنوع بالكامل من الإينوكس 12 محور لف موزعة على قسمين مستقلين من 6 رؤوس، مع موجهات وبكرات شد للحفاظ على توتر ثابت للخيط.",
+        tab_2_f1: "لف متزامن بتوتر مضبوط",
+        tab_2_f2: "موجهات خيط متوازنة لسحب سلس من البكرات",
+        tab_2_f3: "صيانة مبسطة ووصول سريع إلى المحامل",
+        tab_2_f4: "أرجل تثبيت متينة للعمل في الورشة أو البيت المحمي",
+        tab_3_desc: "مصممة للاستخدام المكثف في بيئة الإنتاج، وتضم الآلة جميع عناصر الأمان الأساسية لحماية المشغلين وضمان استمرارية العمل.",
+        tab_3_f1: "زر إيقاف طوارئ في الواجهة الأمامية",
+        tab_3_f2: "قاطع طاقة رئيسي دوار للفصل الآمن",
+        tab_3_f3: "ملصقات تحذيرية على الأجزاء المتحركة",
+        tab_3_f4: "دعم تقني وخدمة ما بعد البيع من إكسبيرترونيكس",
+        specs_note2: "* يمكن تخصيص جميع الآلات حسب الطلب (عدد الرؤوس، السرعة، الطول والواجهة).",
+        contact_h2: "مهتم بآلة لف الخيوط (Winding Machine)؟", contact_desc: "مهندسونا متاحون للعرض التوضيحي أو لتكييف الآلة حسب احتياجات إنتاجكم.",
+        form_name_ph: "الاسم الكامل", form_company_ph: "الشركة / الضيعة", form_email_ph: "البريد الإلكتروني", form_msg_ph: "صف احتياجك (عدد الرؤوس، طول الخيط...)", form_btn_send: "إرسال الطلب", form_btn_sending: "إرسال...",
+        msg_sent_title: "تم استلام الطلب!", msg_sent_desc: "لقد تلقينا طلبك وسيتواصل معك أحد المتخصصين قريبًا.", msg_sent_btn: "إغلاق",
+        footer_rights: "© 2026 إكسبيرترونيكس الصناعية. جميع الحقوق محفوظة.", footer_home: "الرئيسية", footer_contact: "اتصل بنا"
+      }
+    };
+
+    function changeLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang] && translations[lang][key]) el.innerText = translations[lang][key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (translations[lang] && translations[lang][key]) el.placeholder = translations[lang][key];
+      });
+      if (translations[lang] && translations[lang]['page_title']) document.title = translations[lang]['page_title'];
+      if (translations[lang] && translations[lang]['meta_desc']) document.querySelector('meta[name="description"]').content = translations[lang]['meta_desc'];
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active', 'text-accent');
+        if (btn.innerText.toLowerCase() === lang) btn.classList.add('active', 'text-accent');
+      });
+      localStorage.setItem('expertronics_lang', lang);
+    }
+
+    function swapMainImage(thumbEl) {
+      const img = thumbEl.querySelector('img');
+      if (!img) return;
+      document.getElementById('main-image').src = img.src;
+      document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('selected'));
+      thumbEl.classList.add('selected');
+    }
+
+    function openLightbox(type, src) {
+      const lb = document.getElementById('lightbox');
+      const content = document.getElementById('lightbox-content');
+      content.innerHTML = '';
+      if (type === 'image') {
+        const img = document.createElement('img');
+        img.src = src;
+        img.className = 'max-w-full max-h-[85vh] object-contain rounded-xl shadow-2xl';
+        content.appendChild(img);
+      } else if (type === 'video') {
+        const vid = document.createElement('video');
+        vid.src = src;
+        vid.controls = true;
+        vid.autoplay = true;
+        vid.className = 'max-w-full max-h-[85vh] rounded-xl shadow-2xl';
+        content.appendChild(vid);
+      }
+      lb.classList.remove('hidden');
+      requestAnimationFrame(() => lb.classList.add('visible'));
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.remove('visible');
+      setTimeout(() => {
+        lb.classList.add('hidden');
+        document.getElementById('lightbox-content').innerHTML = '';
+        document.body.style.overflow = '';
+      }, 300);
+    }
+    document.getElementById('lightbox').addEventListener('click', function (e) { if (e.target === this) closeLightbox(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLightbox(); });
+
+    function openTab(btn, tabId) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => { c.classList.add('hidden'); c.classList.remove('block'); });
+      btn.classList.add('active');
+      const tab = document.getElementById(tabId);
+      tab.classList.remove('hidden');
+      tab.classList.add('block');
+    }
+
+    document.getElementById('bobinoirForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const btn = document.getElementById('bobinoirBtn');
+      const span = btn.querySelector('span');
+      const origText = span.innerText;
+      span.innerText = translations[document.documentElement.lang || 'fr']['form_btn_sending'] || 'Envoi...';
+      btn.disabled = true;
+      try {
+        const formData = new FormData(this);
+        await fetch(this.action, { method: 'POST', body: formData, headers: { 'Accept': 'application/json' } });
+        document.getElementById('bobinoirSuccess').classList.remove('hidden');
+        document.getElementById('bobinoirSuccess').classList.add('flex');
+      } catch (err) {
+        span.innerText = origText;
+        btn.disabled = false;
+      }
+    });
+
+    function resetBobinoirForm() {
+      document.getElementById('bobinoirForm').reset();
+      document.getElementById('bobinoirSuccess').classList.add('hidden');
+      document.getElementById('bobinoirSuccess').classList.remove('flex');
+    }
+
+    const savedLang = localStorage.getItem('expertronics_lang');
+    if (savedLang && savedLang !== 'fr') {
+      changeLanguage(savedLang);
+    } else {
+      document.getElementById('btn-fr').classList.add('active', 'text-accent');
+    }
+
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.utils.toArray('section').forEach(section => {
+        gsap.fromTo(section, { opacity: 0, y: 40 }, {
+          opacity: 1, y: 0, duration: 0.8,
+          scrollTrigger: { trigger: section, start: 'top 85%', once: true }
+        });
+      });
+    }
+  </script>
+</body>
+
+</html>
